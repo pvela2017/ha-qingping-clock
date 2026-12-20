@@ -4,15 +4,19 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Awaitable, Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import timedelta
 import logging
-from typing import TypeVar
+from typing import Any, TypeVar
 
 from homeassistant.components import bluetooth
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
-from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
+from homeassistant.exceptions import (
+    ConfigEntryAuthFailed,
+    HomeAssistantError,
+    ServiceValidationError,
+)
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
@@ -278,6 +282,28 @@ class CGD1Coordinator(DataUpdateCoordinator[CGD1Data]):
         if self.data:
             self.data.alarms[slot] = alarm
             self.async_set_updated_data(self.data)
+
+    async def async_edit_alarm(self, slot: int, **changes: Any) -> None:
+        """Change some fields of an existing alarm, keeping the rest.
+
+        The alarm is read once the connection lock is held, so quick successive
+        edits build on each other instead of overwriting one another.
+        """
+        if self.data.alarms.get(slot) is None:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN, translation_key="alarm_slot_empty"
+            )
+
+        async def _do(client: CGD1Client) -> None:
+            current = self.data.alarms.get(slot)
+            if current is None:
+                raise CGD1Error("alarm was deleted")
+            new = replace(current, **changes)
+            await client.set_alarm(slot, new)
+            self.data.alarms[slot] = new
+
+        await self.async_execute(_do)
+        self.async_set_updated_data(self.data)
 
     async def async_sync_time(self) -> None:
         async def _do(client: CGD1Client) -> None:

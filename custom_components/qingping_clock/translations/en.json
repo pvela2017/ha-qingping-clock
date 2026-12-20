@@ -3,7 +3,7 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "description": "Choose the Qingping CGD1 alarm clock to set up.",
+        "description": "Choose the Qingping alarm clock to set up.",
         "data": {
           "address": "Device"
         }
@@ -53,6 +53,9 @@
       },
       "alarm": {
         "name": "Alarm {number}"
+      },
+      "alarm_snooze": {
+        "name": "Alarm {number} snooze"
       }
     },
     "time": {
@@ -84,6 +87,16 @@
       }
     },
     "select": {
+      "alarm_repeat": {
+        "name": "Alarm {number} repeat",
+        "state": {
+          "once": "Once",
+          "daily": "Every day",
+          "weekdays": "Monday to Friday",
+          "weekends": "Weekends",
+          "custom": "Custom"
+        }
+      },
       "ringtone": {
         "name": "Alarm sound",
         "state": {

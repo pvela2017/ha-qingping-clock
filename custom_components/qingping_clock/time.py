@@ -90,11 +90,11 @@ class AlarmTime(CGD1Entity, TimeEntity):
 
     async def async_set_value(self, value: dt_time) -> None:
         current = self.coordinator.data.alarms.get(self._slot)
-        new = p.Alarm(
-            enabled=current.enabled if current else True,
-            hour=value.hour,
-            minute=value.minute,
-            days=current.days if current else 0,
-            snooze=current.snooze if current else False,
-        )
-        await self.coordinator.async_set_alarm(self._slot, new)
+        if current:
+            await self.coordinator.async_edit_alarm(
+                self._slot, hour=value.hour, minute=value.minute
+            )
+        else:
+            await self.coordinator.async_set_alarm(
+                self._slot, p.Alarm(True, value.hour, value.minute)
+            )

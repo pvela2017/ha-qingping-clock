@@ -1,4 +1,4 @@
-"""Switches: master alarm, night mode, and one per alarm slot."""
+"""Switches: master alarm, night mode, and alarm on/off and snooze per slot."""
 
 from __future__ import annotations
 
@@ -43,6 +43,7 @@ async def async_setup_entry(
         NightModeSwitch(coordinator),
     ]
     entities += [AlarmSwitch(coordinator, slot) for slot in range(p.ALARM_SLOTS)]
+    entities += [AlarmSnoozeSwitch(coordinator, slot) for slot in range(p.ALARM_SLOTS)]
     async_add_entities(entities)
 
     platform = entity_platform.async_get_current_platform()
@@ -138,15 +139,9 @@ class AlarmSwitch(CGD1Entity, SwitchEntity):
         return attrs
 
     async def _set_enabled(self, on: bool) -> None:
-        alarm = self._alarm
-        if alarm is None:
-            if not on:
-                return
-            raise ServiceValidationError(
-                translation_domain=DOMAIN, translation_key="alarm_slot_empty"
-            )
-        new = p.Alarm(on, alarm.hour, alarm.minute, alarm.days, alarm.snooze)
-        await self.coordinator.async_set_alarm(self._slot, new)
+        if self._alarm is None and not on:
+            return
+        await self.coordinator.async_edit_alarm(self._slot, enabled=on)
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         await self._set_enabled(True)
@@ -177,3 +172,32 @@ class AlarmSwitch(CGD1Entity, SwitchEntity):
 
     async def async_delete_alarm(self) -> None:
         await self.coordinator.async_set_alarm(self._slot, None)
+
+
+class AlarmSnoozeSwitch(CGD1Entity, SwitchEntity):
+    """Snooze of an alarm slot."""
+
+    _attr_icon = "mdi:alarm-snooze"
+
+    def __init__(self, coordinator: CGD1Coordinator, slot: int) -> None:
+        super().__init__(coordinator, f"alarm_{slot}_snooze")
+        self._slot = slot
+        self._attr_translation_key = "alarm_snooze"
+        self._attr_translation_placeholders = {"number": str(slot + 1)}
+        in_use = coordinator.data and coordinator.data.alarms.get(slot) is not None
+        self._attr_entity_registry_enabled_default = bool(
+            slot < DEFAULT_ENABLED_ALARM_SLOTS or in_use
+        )
+
+    @property
+    def is_on(self) -> bool:
+        alarm = self.coordinator.data.alarms.get(self._slot)
+        return bool(alarm and alarm.snooze)
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        await self.coordinator.async_edit_alarm(self._slot, snooze=True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        if self.coordinator.data.alarms.get(self._slot) is None:
+            return
+        await self.coordinator.async_edit_alarm(self._slot, snooze=False)

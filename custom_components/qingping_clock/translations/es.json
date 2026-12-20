@@ -53,6 +53,9 @@
       },
       "alarm": {
         "name": "Alarma {number}"
+      },
+      "alarm_snooze": {
+        "name": "Posponer alarma {number}"
       }
     },
     "time": {
@@ -84,6 +87,16 @@
       }
     },
     "select": {
+      "alarm_repeat": {
+        "name": "Repetir alarma {number}",
+        "state": {
+          "once": "Una vez",
+          "daily": "Todos los días",
+          "weekdays": "Lunes a viernes",
+          "weekends": "Fin de semana",
+          "custom": "Personalizado"
+        }
+      },
       "ringtone": {
         "name": "Sonido de la alarma",
         "state": {

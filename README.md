@@ -59,13 +59,15 @@ You can change them later from the integrations page:
 | Platform | Entities |
 | --- | --- |
 | `sensor` | Temperature, humidity, battery, signal (RSSI, disabled by default) |
-| `switch` | Alarms (master switch), night mode, Alarm 1–16 |
+| `switch` | Alarms (master switch), night mode, Alarm 1–16, snooze of each alarm |
 | `time` | Night mode start/end, time of each alarm |
 | `number` | Volume (1–5), brightness, night brightness, backlight duration, alarm sound duration |
-| `select` | Alarm sound, 12/24 h format, °C/°F, clock language |
+| `select` | Repeat days of each alarm, alarm sound, 12/24 h format, °C/°F, clock language |
 | `button` | Sync time, test sound, refresh |
 
-Alarms 1–4, and any that are already in use, are enabled by default. The remaining slots appear disabled in the entity registry and you can enable them.
+Alarm 1, and any other that is already in use, is enabled by default. The remaining slots appear disabled in the entity registry and you can enable them.
+
+The repeat control of each alarm offers once, every day, Monday to Friday and weekends. For any other combination of days use the `qingping_clock.set_alarm` action; the control then shows *Custom*.
 
 ### Time and time zone
 
@@ -85,10 +87,10 @@ Sensors are read from BLE advertisements, without connecting. The integration on
 ### Examples
 
 ```yaml
-# Weekday alarm at 07:00 with snooze, in slot 2
+# Weekday alarm at 07:00 with snooze, in slot 1
 action: qingping_clock.set_alarm
 target:
-  entity_id: switch.qingping_cgd1_eeff_alarm_2
+  entity_id: switch.qingping_cgd1_eeff_alarm_1
 data:
   time: "07:00:00"
   days: [mon, tue, wed, thu, fri]
