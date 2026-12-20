@@ -3,7 +3,7 @@
 
 <div align="center"><img src="custom_components/qingping_clock/brand/icon@2x.png" alt="Qingping Alarm Clock" width="200px"></div>
 
-## Monitor and control your Qingping alarm clock from Home Assistant
+## Qingping alarm clock
 
 `Qingping Alarm Clock` is a custom integration for Home Assistant to monitor and control the **Qingping CGD1** Bluetooth alarm clock (`cgllc.clock.dove`).
 
