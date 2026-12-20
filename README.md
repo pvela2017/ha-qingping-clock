@@ -9,12 +9,10 @@
 
 The integration talks to the clock directly over Bluetooth, with no cloud or account, using the reverse-engineered protocol documented by [clOwOck](https://github.com/MrBoombastic/clOwOck).
 
-> [!NOTE]
-> It has been tested against a simulated clock implementing the documented protocol, not against real hardware.
-
 ## Requirements
 
-- Home Assistant 2026.12.2 or later with Bluetooth. This can be a local adapter or an **ESPHome Bluetooth proxy with active connections** (`bluetooth_proxy: active: true`).
+- Home Assistant 2026.12.2 
+- Bluetooth. This can be a local adapter or an **ESPHome Bluetooth proxy with active connections** (`bluetooth_proxy: active: true`).
 - The clock must be within range of a *connectable* adapter or proxy.
 
 ## Installation
@@ -41,7 +39,7 @@ The clock is usually discovered automatically under `Settings -> Devices & servi
 Hold the clock's top button for 2–3 s until the Bluetooth icon blinks, then press `Submit`.
 
 > [!IMPORTANT]
-> The clock only stores **one** token. If it was paired with the clOwOck or Qingping+ app, that app will stop working.
+> The clock only stores **one** token. If it was paired with the Qingping+ app, that app will stop working.
 
 If the clock rejects the token later on (for example, because you paired it with your phone again), Home Assistant will ask you to re-authenticate.
 
@@ -117,7 +115,7 @@ automation:
 ## Limitations
 
 - Home Assistant's official **Qingping** integration may also detect this clock and create temperature and humidity sensors. You can ignore it, since this integration already includes them.
-- Turning off night mode on this firmware means setting a 1-minute window (00:00–00:01), just like clOwOck and the official app do. Home Assistant remembers the last real window so it can restore it.
+- Turning off night mode on this firmware means setting a 1-minute window (00:00–00:01), just like the official app do. Home Assistant remembers the last real window so it can restore it.
 - Uploading custom ringtones is not included. You can select "Custom 1/2" if you already uploaded audio with clOwOck.
 
 ## Troubleshooting
