@@ -13,7 +13,7 @@
       },
       "pair": {
         "title": "Modo de emparejamiento",
-        "description": "Mantén pulsado el botón superior del reloj 2-3 segundos hasta que parpadee el icono de Bluetooth y pulsa Enviar. El reloj solo guarda un token: si estaba emparejado con la app clOwOck o Qingping+, dejará de funcionar en ella."
+        "description": "Mantén pulsado el botón superior del reloj 2-3 segundos hasta que parpadee el icono de Bluetooth y pulsa Enviar. El reloj solo guarda un token: si estaba emparejado con la app Qingping+, dejará de funcionar en ella."
       }
     },
     "error": {

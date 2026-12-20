@@ -13,7 +13,7 @@
       },
       "pair": {
         "title": "Pairing mode",
-        "description": "Press and hold the top button of the clock for 2-3 seconds until the Bluetooth icon blinks, then press Submit. The clock only stores one token: if it was paired with the clOwOck or Qingping+ app, that app will stop working."
+        "description": "Press and hold the top button of the clock for 2-3 seconds until the Bluetooth icon blinks, then press Submit. The clock only stores one token: if it was paired with the Qingping+ app, that app will stop working."
       }
     },
     "error": {

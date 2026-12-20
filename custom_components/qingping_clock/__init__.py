@@ -1,4 +1,4 @@
-"""Qingping CGD1 Bluetooth alarm clock integration (protocol by clOwOck)."""
+"""Qingping CGD1 Bluetooth alarm clock integration."""
 
 from __future__ import annotations
 
