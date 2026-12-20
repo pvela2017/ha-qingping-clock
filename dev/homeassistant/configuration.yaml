@@ -1,0 +1,9 @@
+default_config:
+
+fake_qingping:
+
+logger:
+  default: warning
+  logs:
+    custom_components.qingping_clock: debug
+    custom_components.fake_qingping: debug

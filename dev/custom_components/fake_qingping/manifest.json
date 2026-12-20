@@ -1,0 +1,9 @@
+{
+  "domain": "fake_qingping",
+  "name": "Fake Qingping CGD1 (development only)",
+  "codeowners": [],
+  "documentation": "https://github.com/pvela2017/ha-qingping-clock",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "0.0.1"
+}

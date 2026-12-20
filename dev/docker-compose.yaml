@@ -1,0 +1,9 @@
+services:
+  homeassistant:
+    container_name: homeassistant-dev
+    image: "ghcr.io/home-assistant/home-assistant:2026.12.2"
+    volumes:
+      - ./homeassistant:/config
+      - /etc/localtime:/etc/localtime:ro
+      - ../custom_components/qingping_clock:/config/custom_components/qingping_clock
+      - ./custom_components/fake_qingping:/config/custom_components/fake_qingping

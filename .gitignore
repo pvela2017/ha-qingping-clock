@@ -2,3 +2,7 @@
 .ruff_cache
 
 __pycache__/
+
+# Home Assistant dev instance: keep only its configuration
+dev/homeassistant/*
+!dev/homeassistant/configuration.yaml
