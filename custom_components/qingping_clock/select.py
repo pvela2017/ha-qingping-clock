@@ -1,4 +1,4 @@
-"""Select entities: ringtone, time format, temperature unit, language."""
+"""Select entities: alarm sound, time format, temperature unit, language."""
 
 from __future__ import annotations
 

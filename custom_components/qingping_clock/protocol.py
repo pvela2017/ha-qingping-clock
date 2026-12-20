@@ -92,8 +92,6 @@ RINGTONES: dict[str, bytes] = {
     "lively_piano": bytes.fromhex("6e70b659"),
     "story_piano": bytes.fromhex("8f004886"),
     "forest_piano": bytes.fromhex("26522519"),
-    "custom_1": bytes.fromhex("deaddead"),
-    "custom_2": bytes.fromhex("beefbeef"),
 }
 
 # Bitmask for repeat days

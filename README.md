@@ -62,7 +62,7 @@ You can change them later from the integrations page:
 | `switch` | Alarms (master switch), night mode, Alarm 1–16 |
 | `time` | Night mode start/end, time of each alarm |
 | `number` | Volume (1–5), brightness, night brightness, backlight duration, alarm sound duration |
-| `select` | Ringtone, 12/24 h format, °C/°F, clock language |
+| `select` | Alarm sound, 12/24 h format, °C/°F, clock language |
 | `button` | Sync time, test sound, refresh |
 
 Alarms 1–4, and any that are already in use, are enabled by default. The remaining slots appear disabled in the entity registry and you can enable them.
@@ -116,7 +116,6 @@ automation:
 
 - Home Assistant's official **Qingping** integration may also detect this clock and create temperature and humidity sensors. You can ignore it, since this integration already includes them.
 - Turning off night mode on this firmware means setting a 1-minute window (00:00–00:01), just like the official app do. Home Assistant remembers the last real window so it can restore it.
-- Uploading custom ringtones is not included. You can select "Custom 1/2" if you already uploaded audio with clOwOck.
 
 ## Troubleshooting
 

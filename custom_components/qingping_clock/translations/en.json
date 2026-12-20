@@ -85,7 +85,7 @@
     },
     "select": {
       "ringtone": {
-        "name": "Ringtone",
+        "name": "Alarm sound",
         "state": {
           "beep": "Beep",
           "digital_ringtone": "Digital ringtone",
@@ -95,9 +95,7 @@
           "exotic_guitar": "Exotic guitar",
           "lively_piano": "Lively piano",
           "story_piano": "Story piano",
-          "forest_piano": "Forest piano",
-          "custom_1": "Custom 1",
-          "custom_2": "Custom 2"
+          "forest_piano": "Forest piano"
         }
       },
       "time_format": {

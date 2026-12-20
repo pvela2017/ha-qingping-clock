@@ -85,7 +85,7 @@
     },
     "select": {
       "ringtone": {
-        "name": "Tono",
+        "name": "Sonido de la alarma",
         "state": {
           "beep": "Pitido",
           "digital_ringtone": "Tono digital",
@@ -95,9 +95,7 @@
           "exotic_guitar": "Guitarra exótica",
           "lively_piano": "Piano alegre",
           "story_piano": "Piano de cuento",
-          "forest_piano": "Piano del bosque",
-          "custom_1": "Personalizado 1",
-          "custom_2": "Personalizado 2"
+          "forest_piano": "Piano del bosque"
         }
       },
       "time_format": {
