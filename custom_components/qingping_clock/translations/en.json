@@ -1,0 +1,186 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Choose the Qingping CGD1 alarm clock to set up.",
+        "data": {
+          "address": "Device"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Set up {name}?"
+      },
+      "pair": {
+        "title": "Pairing mode",
+        "description": "Press and hold the top button of the clock for 2-3 seconds until the Bluetooth icon blinks, then press Submit. The clock only stores one token: if it was paired with the clOwOck or Qingping+ app, that app will stop working."
+      }
+    },
+    "error": {
+      "pairing_mode_required": "The clock is not in pairing mode. Hold the top button until the Bluetooth icon blinks and try again.",
+      "token_rejected": "The clock rejected the token.",
+      "cannot_connect": "Could not connect to the clock.",
+      "not_connectable": "No connectable Bluetooth adapter or proxy can reach the clock."
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "no_devices_found": "No Qingping CGD1 clocks found",
+      "not_supported": "Device not supported",
+      "reauth_successful": "Re-authentication was successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Polling interval (minutes)",
+          "sync_timezone": "Keep the clock's timezone in sync with Home Assistant"
+        },
+        "data_description": {
+          "scan_interval": "How often to connect and read settings and alarms. Each connection uses some battery.",
+          "sync_timezone": "Updates the clock's UTC offset automatically, including daylight saving time changes."
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "alarms_enabled": {
+        "name": "Alarms"
+      },
+      "night_mode": {
+        "name": "Night mode"
+      },
+      "alarm": {
+        "name": "Alarm {number}"
+      }
+    },
+    "time": {
+      "night_start": {
+        "name": "Night mode start"
+      },
+      "night_end": {
+        "name": "Night mode end"
+      },
+      "alarm_time": {
+        "name": "Alarm {number} time"
+      }
+    },
+    "number": {
+      "volume": {
+        "name": "Volume"
+      },
+      "day_brightness": {
+        "name": "Brightness"
+      },
+      "night_brightness": {
+        "name": "Night brightness"
+      },
+      "backlight_duration": {
+        "name": "Backlight duration"
+      },
+      "alarm_duration": {
+        "name": "Alarm sound duration"
+      }
+    },
+    "select": {
+      "ringtone": {
+        "name": "Ringtone",
+        "state": {
+          "beep": "Beep",
+          "digital_ringtone": "Digital ringtone",
+          "digital_ringtone_2": "Digital ringtone 2",
+          "cuckoo": "Cuckoo",
+          "telephone": "Telephone",
+          "exotic_guitar": "Exotic guitar",
+          "lively_piano": "Lively piano",
+          "story_piano": "Story piano",
+          "forest_piano": "Forest piano",
+          "custom_1": "Custom 1",
+          "custom_2": "Custom 2"
+        }
+      },
+      "time_format": {
+        "name": "Time format",
+        "state": {
+          "24h": "24h",
+          "12h": "12h"
+        }
+      },
+      "temperature_unit": {
+        "name": "Temperature unit",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
+      "language": {
+        "name": "Clock language",
+        "state": {
+          "english": "English",
+          "chinese": "Chinese"
+        }
+      }
+    },
+    "button": {
+      "sync_time": {
+        "name": "Sync time"
+      },
+      "test_sound": {
+        "name": "Test sound"
+      },
+      "refresh": {
+        "name": "Refresh"
+      }
+    }
+  },
+  "exceptions": {
+    "alarm_slot_empty": {
+      "message": "This alarm slot is empty. Set its time first (time entity or set_alarm action)."
+    },
+    "alarm_time_required": {
+      "message": "A time is required to create an alarm in an empty slot."
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    }
+  },
+  "services": {
+    "set_alarm": {
+      "name": "Set alarm",
+      "description": "Create or change the alarm in the targeted alarm slot.",
+      "fields": {
+        "time": {
+          "name": "Time",
+          "description": "Alarm time. Required for an empty slot."
+        },
+        "days": {
+          "name": "Repeat days",
+          "description": "Days to repeat on. Empty list = ring once."
+        },
+        "snooze": {
+          "name": "Snooze",
+          "description": "Enable snooze."
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "Whether the alarm is active."
+        }
+      }
+    },
+    "delete_alarm": {
+      "name": "Delete alarm",
+      "description": "Clear the targeted alarm slot."
+    }
+  }
+}

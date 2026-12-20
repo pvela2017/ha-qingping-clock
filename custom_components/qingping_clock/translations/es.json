@@ -1,0 +1,186 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Elige el despertador Qingping CGD1 que quieres configurar.",
+        "data": {
+          "address": "Dispositivo"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "¿Configurar {name}?"
+      },
+      "pair": {
+        "title": "Modo de emparejamiento",
+        "description": "Mantén pulsado el botón superior del reloj 2-3 segundos hasta que parpadee el icono de Bluetooth y pulsa Enviar. El reloj solo guarda un token: si estaba emparejado con la app clOwOck o Qingping+, dejará de funcionar en ella."
+      }
+    },
+    "error": {
+      "pairing_mode_required": "El reloj no está en modo de emparejamiento. Mantén el botón superior hasta que parpadee el icono de Bluetooth e inténtalo de nuevo.",
+      "token_rejected": "El reloj ha rechazado el token.",
+      "cannot_connect": "No se pudo conectar con el reloj.",
+      "not_connectable": "Ningún adaptador o proxy Bluetooth con conexión alcanza el reloj."
+    },
+    "abort": {
+      "already_configured": "El dispositivo ya está configurado",
+      "no_devices_found": "No se encontró ningún Qingping CGD1",
+      "not_supported": "Dispositivo no compatible",
+      "reauth_successful": "Reautenticación correcta"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Intervalo de sondeo (minutos)",
+          "sync_timezone": "Mantener la zona horaria del reloj sincronizada con Home Assistant"
+        },
+        "data_description": {
+          "scan_interval": "Cada cuánto conectar para leer ajustes y alarmas. Cada conexión gasta algo de batería.",
+          "sync_timezone": "Actualiza automáticamente el desfase UTC del reloj, incluidos los cambios de horario de verano."
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "alarms_enabled": {
+        "name": "Alarmas"
+      },
+      "night_mode": {
+        "name": "Modo noche"
+      },
+      "alarm": {
+        "name": "Alarma {number}"
+      }
+    },
+    "time": {
+      "night_start": {
+        "name": "Inicio del modo noche"
+      },
+      "night_end": {
+        "name": "Fin del modo noche"
+      },
+      "alarm_time": {
+        "name": "Hora de la alarma {number}"
+      }
+    },
+    "number": {
+      "volume": {
+        "name": "Volumen"
+      },
+      "day_brightness": {
+        "name": "Brillo"
+      },
+      "night_brightness": {
+        "name": "Brillo nocturno"
+      },
+      "backlight_duration": {
+        "name": "Duración de la retroiluminación"
+      },
+      "alarm_duration": {
+        "name": "Duración del sonido de alarma"
+      }
+    },
+    "select": {
+      "ringtone": {
+        "name": "Tono",
+        "state": {
+          "beep": "Pitido",
+          "digital_ringtone": "Tono digital",
+          "digital_ringtone_2": "Tono digital 2",
+          "cuckoo": "Cucú",
+          "telephone": "Teléfono",
+          "exotic_guitar": "Guitarra exótica",
+          "lively_piano": "Piano alegre",
+          "story_piano": "Piano de cuento",
+          "forest_piano": "Piano del bosque",
+          "custom_1": "Personalizado 1",
+          "custom_2": "Personalizado 2"
+        }
+      },
+      "time_format": {
+        "name": "Formato de hora",
+        "state": {
+          "24h": "24h",
+          "12h": "12h"
+        }
+      },
+      "temperature_unit": {
+        "name": "Unidad de temperatura",
+        "state": {
+          "celsius": "°C",
+          "fahrenheit": "°F"
+        }
+      },
+      "language": {
+        "name": "Idioma del reloj",
+        "state": {
+          "english": "Inglés",
+          "chinese": "Chino"
+        }
+      }
+    },
+    "button": {
+      "sync_time": {
+        "name": "Sincronizar hora"
+      },
+      "test_sound": {
+        "name": "Probar sonido"
+      },
+      "refresh": {
+        "name": "Actualizar"
+      }
+    }
+  },
+  "exceptions": {
+    "alarm_slot_empty": {
+      "message": "Esta ranura de alarma está vacía. Pon primero la hora (entidad de hora o acción set_alarm)."
+    },
+    "alarm_time_required": {
+      "message": "Se necesita una hora para crear una alarma en una ranura vacía."
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "mon": "Lunes",
+        "tue": "Martes",
+        "wed": "Miércoles",
+        "thu": "Jueves",
+        "fri": "Viernes",
+        "sat": "Sábado",
+        "sun": "Domingo"
+      }
+    }
+  },
+  "services": {
+    "set_alarm": {
+      "name": "Configurar alarma",
+      "description": "Crea o modifica la alarma de la ranura seleccionada.",
+      "fields": {
+        "time": {
+          "name": "Hora",
+          "description": "Hora de la alarma. Obligatoria si la ranura está vacía."
+        },
+        "days": {
+          "name": "Días de repetición",
+          "description": "Días en que se repite. Lista vacía = suena una vez."
+        },
+        "snooze": {
+          "name": "Posponer",
+          "description": "Activar la función de posponer."
+        },
+        "enabled": {
+          "name": "Activada",
+          "description": "Si la alarma está activa."
+        }
+      }
+    },
+    "delete_alarm": {
+      "name": "Borrar alarma",
+      "description": "Vacía la ranura de alarma seleccionada."
+    }
+  }
+}

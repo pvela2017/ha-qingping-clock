@@ -1,0 +1,23 @@
+{
+  "domain": "qingping_clock",
+  "name": "Qingping CGD1 Alarm Clock",
+  "bluetooth": [
+    {
+      "connectable": true,
+      "service_data_uuid": "0000fdcd-0000-1000-8000-00805f9b34fb"
+    }
+  ],
+  "codeowners": [
+    "@pvela2017"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/pvela2017/ha-qingping-clock",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/pvela2017/ha-qingping-clock/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

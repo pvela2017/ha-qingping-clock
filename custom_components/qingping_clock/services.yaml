@@ -1,0 +1,32 @@
+set_alarm:
+  target:
+    entity:
+      integration: qingping_clock
+      domain: switch
+  fields:
+    time:
+      required: false
+      example: "07:30:00"
+      selector:
+        time:
+    days:
+      required: false
+      example: ["mon", "tue", "wed", "thu", "fri"]
+      selector:
+        select:
+          multiple: true
+          translation_key: weekday
+          options: [mon, tue, wed, thu, fri, sat, sun]
+    snooze:
+      required: false
+      selector:
+        boolean:
+    enabled:
+      required: false
+      selector:
+        boolean:
+delete_alarm:
+  target:
+    entity:
+      integration: qingping_clock
+      domain: switch
